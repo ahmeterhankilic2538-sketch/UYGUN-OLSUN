@@ -1,1 +1,176 @@
 
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UYGUN OLSUN | Akıllı Fiyat Karşılaştırma</title>
+<style>
+:root{
+--navy:#172554;
+--blue:#2563EB;
+--light:#F8FAFC;
+--gold:#F59E0B;
+--text:#172033;
+--muted:#64748B;
+--white:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:var(--light);color:var(--text)}
+a{text-decoration:none;color:inherit}
+header{background:white;border-bottom:1px solid #e5eaf2}
+.nav{max-width:1200px;margin:auto;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:27px;font-weight:900;color:var(--blue);letter-spacing:-1px}
+.logo span{color:var(--navy)}
+.menu{display:flex;gap:25px;font-size:14px;color:var(--muted)}
+.menu a:hover{color:var(--blue)}
+.hero{background:linear-gradient(120deg,#172554,#1e40af);padding:75px 20px 85px;text-align:center;color:white}
+.hero h1{font-size:42px;margin-bottom:16px;letter-spacing:-1px}
+.hero p{color:#dbeafe;font-size:17px;margin-bottom:30px}
+.search{max-width:680px;margin:auto;background:white;border-radius:12px;padding:7px;display:flex;box-shadow:0 12px 35px #0003}
+.search input{flex:1;min-width:0;border:0;outline:none;padding:16px;font-size:16px}
+.search button{background:var(--blue);color:white;border:0;padding:0 28px;border-radius:9px;font-weight:bold;font-size:15px}
+.trust{display:flex;justify-content:center;gap:25px;margin-top:25px;color:#dbeafe;font-size:13px;flex-wrap:wrap}
+main{max-width:1200px;margin:45px auto;padding:0 20px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+h2{font-size:23px;letter-spacing:-.5px;color:var(--navy)}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-bottom:48px}
+.cat{background:white;border:1px solid #e5eaf2;border-radius:13px;padding:23px 12px;text-align:center;transition:.2s;cursor:pointer}
+.cat:hover,.product:hover{transform:translateY(-4px);box-shadow:0 12px 25px #17255412}
+.cat .icon{font-size:30px;margin-bottom:12px}
+.cat strong{font-size:14px;color:var(--navy)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:white;border:1px solid #e5eaf2;border-radius:14px;padding:18px;transition:.2s}
+.product-image{height:155px;display:flex;align-items:center;justify-content:center;font-size:75px;background:#f1f5ff;border-radius:10px;margin-bottom:16px}
+.product h3{font-size:16px;margin-bottom:12px;color:var(--navy)}
+.best{display:inline-block;background:#fff3d6;color:#a16207;padding:7px 10px;border-radius:6px;font-size:11px;font-weight:bold}
+.price{font-size:25px;font-weight:800;color:var(--blue);margin:12px 0 5px}
+.merchant{font-size:12px;color:var(--muted);margin-bottom:15px}
+.detail{display:block;text-align:center;background:var(--navy);color:white;padding:12px;border-radius:8px;font-size:13px;font-weight:bold}
+.detail:hover{background:var(--blue)}
+.banner{background:#eaf0ff;border:1px solid #dbeafe;border-radius:15px;padding:30px;margin-top:45px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.banner h2{margin-bottom:10px;color:var(--navy)}
+.banner p{color:var(--muted);font-size:14px}
+footer{background:var(--navy);color:white;padding:35px 20px;margin-top:60px}
+.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .logo span{color:white}
+footer p{color:#cbd5e1;font-size:13px;margin-top:10px}
+@media(max-width:800px){
+.menu{display:none}
+.hero{padding:55px 18px}
+.hero h1{font-size:31px}
+.categories{grid-template-columns:repeat(3,1fr)}
+.products{grid-template-columns:repeat(2,1fr);gap:12px}
+.product{padding:12px}
+.product-image{height:120px;font-size:55px}
+.price{font-size:21px}
+.banner{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:380px){
+.categories{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="nav">
+<div class="logo">UYGUN<span> OLSUN.</span></div>
+<div class="menu">
+<a href="#">Ana Sayfa</a>
+<a href="#kategoriler">Kategoriler</a>
+<a href="#urunler">Popüler Ürünler</a>
+</div>
+</nav>
+</header>
+
+<section class="hero">
+<h1>En Uygun Fiyatı Biz Bulalım.</h1>
+<p>Binlerce ürün, farklı mağazalar ve tek bir amaç: En iyi fiyat!</p>
+<div class="search">
+<input id="search" placeholder="Ürün, marka veya model ara...">
+<button onclick="searchProduct()">Ürün Ara</button>
+</div>
+<div class="trust">
+<span>✓ Akıllı fiyat karşılaştırma</span>
+<span>✓ En uygun fiyatı keşfet</span>
+<span>✓ Ücretsiz kullanım</span>
+</div>
+</section>
+
+<main>
+<section id="kategoriler">
+<div class="section-head"><h2>Kategoriler</h2></div>
+<div class="categories">
+<div class="cat"><div class="icon">📱</div><strong>Elektronik</strong></div>
+<div class="cat"><div class="icon">👕</div><strong>Giyim</strong></div>
+<div class="cat"><div class="icon">🏠</div><strong>Ev & Yaşam</strong></div>
+<div class="cat"><div class="icon">💄</div><strong>Kozmetik</strong></div>
+<div class="cat"><div class="icon">🎮</div><strong>Oyun</strong></div>
+</div>
+</section>
+
+<section id="urunler">
+<div class="section-head">
+<h2>Öne Çıkan Ürünler</h2>
+<span style="font-size:13px;color:var(--blue)">En uygun fiyatlar</span>
+</div>
+<div class="products">
+<div class="product">
+<div class="product-image">📱</div>
+<h3>Akıllı Telefon</h3>
+<span class="best">EN UYGUN FİYAT</span>
+<div class="price">Fiyat bekleniyor</div>
+<div class="merchant">Mağaza bilgileri hazırlanıyor</div>
+<a class="detail" href="#">Fiyatları Gör</a>
+</div>
+<div class="product">
+<div class="product-image">💻</div>
+<h3>Dizüstü Bilgisayar</h3>
+<span class="best">FİYAT TAKİBİ</span>
+<div class="price">Fiyat bekleniyor</div>
+<div class="merchant">Mağaza bilgileri hazırlanıyor</div>
+<a class="detail" href="#">Fiyatları Gör</a>
+</div>
+<div class="product">
+<div class="product-image">🎧</div>
+<h3>Kablosuz Kulaklık</h3>
+<span class="best">FİYAT TAKİBİ</span>
+<div class="price">Fiyat bekleniyor</div>
+<div class="merchant">Mağaza bilgileri hazırlanıyor</div>
+<a class="detail" href="#">Fiyatları Gör</a>
+</div>
+<div class="product">
+<div class="product-image">⌚</div>
+<h3>Akıllı Saat</h3>
+<span class="best">FİYAT TAKİBİ</span>
+<div class="price">Fiyat bekleniyor</div>
+<div class="merchant">Mağaza bilgileri hazırlanıyor</div>
+<a class="detail" href="#">Fiyatları Gör</a>
+</div>
+</div>
+</section>
+
+<div class="banner">
+<div>
+<h2>Alışverişten önce UYGUN OLSUN'a bak!</h2>
+<p>En uygun fiyatı bulma yolculuğun burada başlıyor.</p>
+</div>
+<strong style="font-size:35px;color:var(--gold)">₺</strong>
+</div>
+</main>
+
+<footer>
+<div class="footer-inner">
+<div><div class="logo">UYGUN OLSUN.</div><p>Akıllı alışverişin yeni adresi.</p></div>
+<div><strong>UYGUN OLSUN</strong><p>Hakkımızda · İletişim · Gizlilik</p></div>
+</div>
+</footer>
+<script>
+function searchProduct(){
+const q=document.getElementById('search').value.trim();
+if(!q){alert('Lütfen ürün adı girin.');return;}
+alert('Ürün arama altyapısı hazırlanıyor: '+q);
+}
+</script>
+</body>
+</html>
